@@ -4,7 +4,7 @@ from pkgutil import iter_modules
 try:
   from django.template import loaders
   _django_available = True
-except ImportError, e:
+except ImportError as e:
   _django_available = False
 
 def get_django_template_loaders():

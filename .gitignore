@@ -1,6 +1,7 @@
 .coverage
 cover/
 *.pyc
+*.bak
 dist
 build
 hamlpy.egg-info

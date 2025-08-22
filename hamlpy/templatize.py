@@ -8,10 +8,10 @@ before the translation utility extracts tags from it.
 try:
     from django.utils import translation
     _django_available = True
-except ImportError, e:
+except ImportError as e:
     _django_available = False
 
-import hamlpy
+from . import hamlpy
 import os
 
 

@@ -104,7 +104,7 @@ class Element(object):
 
     def _parse_class_from_attributes_dict(self):
         clazz = self.attributes_dict.get('class', '')
-        if not isinstance(clazz, basestring):
+        if not isinstance(clazz, str):
             clazz = ''
             for one_class in self.attributes_dict.get('class'):
                 clazz += ' ' + one_class
@@ -120,7 +120,7 @@ class Element(object):
     def _parse_id_dict(self, id_dict):
         text = ''
         id_dict = self.attributes_dict.get('id')
-        if isinstance(id_dict, basestring):
+        if isinstance(id_dict, str):
             text = '_' + id_dict
         else:
             text = ''
@@ -181,7 +181,7 @@ class Element(object):
                         value = self.add_attr(key, val)
                     attributes_dict[key] = value
                 self.attributes = self.attributes.strip()
-            except Exception, e:
+            except Exception as e:
                 raise Exception('failed to decode: %s' % attribute_dict_string)
                 #raise Exception('failed to decode: %s. Details: %s'%(attribute_dict_string, e))
 
@@ -235,7 +235,7 @@ class Element(object):
         to self.attributes.
 
         """
-        if isinstance(value, basestring):
+        if isinstance(value, str):
             # DEPRECATED: Replace variable in attributes (e.g. "= somevar") with Django version ("{{somevar}}")
             newval = re.sub(self.DJANGO_VARIABLE_REGEX, '{{\g<variable>}}', value)
             if newval != value:
@@ -255,7 +255,7 @@ Please use inline variables ={...} instead.
             attr = "%s" % key
         elif isinstance(value, int) or isinstance(value, float):
             attr = "%s=%s" % (key, self.attr_wrap(value))
-        elif isinstance(value, basestring):
+        elif isinstance(value, str):
             attr = "%s=%s" % (key,
                 self.attr_wrap(self._escape_attribute_quotes(value)))
         else:
