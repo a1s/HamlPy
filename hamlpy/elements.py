@@ -1,6 +1,5 @@
 import re
 import sys
-from types import NoneType
 
 class Conditional(object):
 
@@ -248,10 +247,10 @@ Please use inline variables ={...} instead.
 -------------------
 """ % self.haml.lstrip())
 
-            value = newval.decode('utf-8')
+            value = newval
         if key in ("id", "class"):
             return value
-        if isinstance(value, NoneType):
+        if value is None:
             attr = "%s" % key
         elif isinstance(value, int) or isinstance(value, float):
             attr = "%s=%s" % (key, self.attr_wrap(value))
